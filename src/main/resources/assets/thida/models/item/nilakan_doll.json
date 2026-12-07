@@ -1,1 +1,41 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"thida:item/nilakan_doll"}}
+{
+  "parent": "thida:item/spell_state/nilakan_body",
+  "overrides": [
+    {
+      "predicate": {
+        "thida:spell_state": 1
+      },
+      "model": "thida:item/spell_state/nilakan_linked"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 2
+      },
+      "model": "thida:item/spell_state/nilakan_paused"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 3
+      },
+      "model": "thida:item/spell_state/nilakan_cooldown"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 4
+      },
+      "model": "thida:item/spell_state/nilakan_weakness"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 5
+      },
+      "model": "thida:item/spell_state/nilakan_bleed"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 6
+      },
+      "model": "thida:item/spell_state/nilakan_vulnerability"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "spell.narotra_shield": {
+    "sounds": [
+      "thida:spells/narotra_shield"
+    ]
+  },
+  "spell.narotra_cleanse": {
+    "sounds": [
+      "thida:spells/narotra_cleanse"
+    ]
+  },
+  "spell.narotra_renewal": {
+    "sounds": [
+      "thida:spells/narotra_renewal"
+    ]
+  },
+  "spell.nilakan_weakness": {
+    "sounds": [
+      "thida:spells/nilakan_weakness"
+    ]
+  },
+  "spell.nilakan_bleed": {
+    "sounds": [
+      "thida:spells/nilakan_bleed"
+    ]
+  },
+  "spell.nilakan_vulnerability": {
+    "sounds": [
+      "thida:spells/nilakan_vulnerability"
+    ]
+  },
+  "skill.narotra_linked": {
+    "sounds": [
+      "thida:skills/narotra_linked"
+    ]
+  },
+  "skill.narotra_mana": {
+    "sounds": [
+      "thida:skills/narotra_mana"
+    ]
+  },
+  "skill.narotra_cleanse": {
+    "sounds": [
+      "thida:skills/narotra_cleanse"
+    ]
+  },
+  "skill.nilakan_linked": {
+    "sounds": [
+      "thida:skills/nilakan_linked"
+    ]
+  },
+  "skill.nilakan_cleanse": {
+    "sounds": [
+      "thida:skills/nilakan_cleanse"
+    ]
+  },
+  "skill.parasite_summoned": {
+    "sounds": [
+      "thida:skills/parasite_summoned"
+    ]
+  },
+  "skill.parasite_linked": {
+    "sounds": [
+      "thida:skills/parasite_linked"
+    ]
+  },
+  "skill.parasite_broken": {
+    "sounds": [
+      "thida:skills/parasite_broken"
+    ]
+  },
+  "skill.heart_linked": {
+    "sounds": [
+      "thida:skills/heart_linked"
+    ]
+  },
+  "skill.heart_rescue": {
+    "sounds": [
+      "thida:skills/heart_rescue"
+    ]
+  },
+  "skill.heart_ended": {
+    "sounds": [
+      "thida:skills/heart_ended"
+    ]
+  },
+  "skill.thread_released": {
+    "sounds": [
+      "thida:skills/thread_released"
+    ]
+  },
+  "skill.ready": {
+    "sounds": [
+      "thida:skills/ready"
+    ]
+  }
+}

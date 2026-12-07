@@ -1,0 +1,6 @@
+{
+  "parent": "thida:item/spell_state/nilakan_body",
+  "textures": {
+    "sigil": "thida:item/spell_state/paused"
+  }
+}

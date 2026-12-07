@@ -30,6 +30,23 @@ public final class ThidaHudState {
     return Math.max(0, ticks - ageTicks);
   }
 
+  /** Model override values, in the same order as the thresholds in the doll models. */
+  static int dollVisualState(String player, String doll, java.util.UUID instance) {
+    if (!latest.getBoolean("thida") || !player.equals(latest.getString("player"))) return 0;
+    var bond = latest.getCompound(doll);
+    if (!bond.hasUUID("itemInstance") || !instance.equals(bond.getUUID("itemInstance"))) return 0;
+    var active = latest.getCompound("activeEffects");
+    var cooldowns = latest.getCompound("cooldowns");
+    boolean recovering = false;
+    for (int spell = 0; spell < 3; spell++) {
+      String key = doll + "_" + spell;
+      if (remaining(active.getLong(key)) > 0) return 4 + spell;
+      recovering |= remaining(cooldowns.getLong("cd_effect_" + key)) > 0;
+    }
+    if (!bond.getBoolean("available") || latest.getBoolean("dollsLocked")) return 2;
+    return recovering ? 3 : 1;
+  }
+
   public static String time(long ticks) {
     long seconds = (Math.max(0, ticks) + 19) / 20;
     return String.format(java.util.Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);

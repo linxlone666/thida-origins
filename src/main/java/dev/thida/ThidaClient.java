@@ -22,10 +22,10 @@ public final class ThidaClient {
   public static final KeyMapping OPEN_MENU = key("open_doll_menu", GLFW.GLFW_KEY_1);
   public static final KeyMapping SUMMON = key("summon_parasite", GLFW.GLFW_KEY_2);
   public static final KeyMapping HEART = key("heart_bond", GLFW.GLFW_KEY_3);
-  public static final KeyMapping EDIT_HUD = key("edit_hud", GLFW.GLFW_KEY_H);
 
   static {
     ThidaClientEffects.installConfirmation(ThidaClient::confirmation);
+    ThidaClientEffects.installSoundCue(ThidaSpellSounds::play);
   }
 
   private static KeyMapping key(String id, int code) {
@@ -44,7 +44,6 @@ public final class ThidaClient {
       e.register(OPEN_MENU);
       e.register(SUMMON);
       e.register(HEART);
-      e.register(EDIT_HUD);
     }
   }
 
@@ -90,10 +89,6 @@ public final class ThidaClient {
       drainConflicts(HEART);
       request("heart", "", 0);
     }
-    while (EDIT_HUD.consumeClick()) {
-      drainConflicts(EDIT_HUD);
-      mc.setScreen(new ThidaBondHud.PositionScreen(null));
-    }
   }
 
   public static void openMenu() {
@@ -116,7 +111,7 @@ public final class ThidaClient {
     for (String kind : held)
       rows.add(
           new Choice(
-              kind.startsWith("narotra") ? "narotra" : "nilakan",
+              kind,
               kind.startsWith("narotra")
                   ? ThidaMessages.text("ui.thida.client.choices.1")
                   : ThidaMessages.text("ui.thida.client.choices.2"),
@@ -125,7 +120,7 @@ public final class ThidaClient {
     if (held.isEmpty())
       rows.add(
           new Choice(
-              "narotra",
+              "narotra_doll",
               ThidaMessages.text("ui.thida.client.choices.3"),
               ThidaMessages.text("ui.thida.client.choices.4"),
               () -> {}));
@@ -150,7 +145,7 @@ public final class ThidaClient {
             };
     String[] icons =
         kind.equals("narotra_doll")
-            ? new String[] {"shield", "cleanse", "speed"}
+            ? new String[] {"shield", "cleanse", "heal_speed"}
             : new String[] {"weak", "bleed", "vulnerable"};
     var rows = new ArrayList<Choice>();
     for (int i = 0; i < 3; i++) {
@@ -299,43 +294,57 @@ public final class ThidaClient {
       super.render(g, mouseX, mouseY, partial);
       int wanted = ThidaGui.width(title.getString()) + 20;
       var statuses = new ArrayList<String>();
+      int listHeight = 0;
       for (var row : rows) {
         String why = reason(row);
-        String status = why.isEmpty() ? ThidaMessages.text("ui.thida.client.render.1") : why;
-        statuses.add(status);
-        wanted =
-            Math.max(
-                wanted, Math.max(ThidaGui.width(row.title()) + 48, ThidaGui.width(status) + 57));
+        statuses.add(why);
+        listHeight += why.isEmpty() ? 27 : 35;
+        wanted = Math.max(wanted, ThidaGui.width(row.title()) + 48);
+        if (!why.isEmpty()) wanted = Math.max(wanted, ThidaGui.width(why) + 57);
       }
       int w = HudPacking.limit(((wanted + 7) / 8) * 8, 180, Math.min(272, width - 16));
-      int h = 51 + rows.size() * 35, x = (width - w) / 2, y = Math.max(8, (height - h) / 2);
-      ThidaGui.frame(g, x, y, w, h, 0xFF91DAC2, true);
-      ThidaGui.text(g, title.getString(), x + 10, y + 8, w - 20, ThidaGui.TEXT);
+      int h = 51 + listHeight, x = (width - w) / 2, y = Math.max(8, (height - h) / 2);
+      ThidaHudTheme.popup(g, x, y, w, h, 22);
+      ThidaGui.text(g, title.getString(), x + 10, y + 8, w - 20, ThidaHudTheme.ON_DARK);
+      int ry = y + 25;
       for (int i = 0; i < rows.size(); i++) {
         var row = rows.get(i);
-        String reason = reason(row);
+        String reason = statuses.get(i);
+        boolean available = reason.isEmpty();
         boolean active = i == selected;
-        int ry = y + 25 + i * 35;
-        if (active) ThidaGui.frame(g, x + 5, ry, w - 10, 32, 0xFF91DAC2, true);
-        ThidaGui.icon(g, row.icon(), x + 11, ry + 6, 1);
+        int tileHeight = available ? 24 : 32, iconY = ry + (tileHeight - 20) / 2;
+        ThidaHudTheme.menuTile(g, x + 6, ry, w - 12, tileHeight, active, false, !available);
+        if (ThidaTooltips.passive(row.icon())) {
+          var player = minecraft.player;
+          var item = ThidaMod.ABILITIES.get(row.icon()).get();
+          if (player != null && player.getMainHandItem().is(item))
+            ThidaDollModels.draw(g, player.getMainHandItem(), x + 8, iconY - 2, 24);
+          else if (player != null && player.getOffhandItem().is(item))
+            ThidaDollModels.draw(g, player.getOffhandItem(), x + 8, iconY - 2, 24);
+          else ThidaDollModels.draw(g, row.icon(), ThidaDollModels.PLAIN, x + 8, iconY - 2, 24);
+        } else {
+          ThidaGui.icon(g, row.icon(), x + 12, iconY + 2, 1);
+        }
         ThidaGui.text(
             g,
             (active ? "› " : "  ") + row.title(),
             x + 34,
-            ry + 5,
+            ry + (available ? 8 : 5),
             w - 48,
-            reason.isEmpty() ? ThidaGui.TEXT : ThidaGui.MUTED);
-        String status = statuses.get(i);
-        ThidaGui.text(
-            g, status, x + 43, ry + 19, w - 57, reason.isEmpty() ? ThidaGui.MUTED : ThidaGui.GOLD);
+            active && available
+                ? ThidaHudTheme.ACTIVE
+                : available ? ThidaHudTheme.INK : ThidaHudTheme.SECONDARY);
+        if (!available) ThidaGui.text(g, reason, x + 43, ry + 19, w - 57, ThidaHudTheme.RESTING);
+        ry += tileHeight + 3;
       }
+      ThidaHudTheme.rule(g, x + 9, ry + 1, w - 18);
       ThidaGui.fittedText(
           g,
           ThidaMessages.text("ui.thida.client.render.2"),
           x + 10,
-          y + 25 + rows.size() * 35 + 6,
+          ry + 6,
           w - 20,
-          ThidaGui.MUTED);
+          ThidaHudTheme.SECONDARY);
     }
   }
 

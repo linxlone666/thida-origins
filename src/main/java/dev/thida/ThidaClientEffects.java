@@ -12,6 +12,7 @@ public final class ThidaClientEffects {
   }
 
   private static Consumer<CompoundTag> confirmation = data -> {};
+  private static Consumer<ThidaEffectEvent> soundCue = event -> {};
   private static final ThidaPassiveEffectAdapter NOOP = event -> {};
   private static ThidaPassiveEffectAdapter adapter = NOOP;
   private static FrameResolver resolver = (event, binding, elapsed, remaining) -> null;
@@ -30,6 +31,10 @@ public final class ThidaClientEffects {
 
   public static void confirmation(CompoundTag data) {
     if (data != null) confirmation.accept(data.copy());
+  }
+
+  static void installSoundCue(Consumer<ThidaEffectEvent> handler) {
+    soundCue = handler;
   }
 
   public static void installResolver(FrameResolver next) {
@@ -92,6 +97,13 @@ public final class ThidaClientEffects {
     if (event.sequence() <= previous) return;
     revisions.put(event.instance(), event.sequence());
     while (revisions.size() > 8192) revisions.remove(revisions.keySet().iterator().next());
+    if (event.phase() != ThidaEffectEvent.Phase.SYNC && !event.reason().equals("AUDIENCE_CHANGED")) {
+      try {
+        soundCue.accept(event);
+      } catch (RuntimeException error) {
+        warnOnce("sound-cue", error);
+      }
+    }
     try {
       adapter.onPassiveEvent(event.save());
     } catch (RuntimeException error) {

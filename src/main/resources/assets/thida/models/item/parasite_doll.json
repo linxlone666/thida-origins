@@ -1,1 +1,699 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"thida:item/parasite_doll"}}
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "straw": "thida:item/parasite_doll_atlas",
+    "particle": "#straw"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -25,
+        8
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.66,
+        0.66,
+        0.66
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        25,
+        -8
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.66,
+        0.66,
+        0.66
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -6,
+        -25,
+        -8
+      ],
+      "translation": [
+        1,
+        1,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -6,
+        25,
+        8
+      ],
+      "translation": [
+        1,
+        1,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "gui": {
+      "rotation": [
+        10,
+        158,
+        -6
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ]
+    }
+  },
+  "elements": [
+    {"name":"Head core","from":[6.383,11.94,7.048],"to":[9.617,14.88,8.952],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 1","from":[6.109,11.66,6.779],"to":[6.469,15.22,7.474],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 1","from":[6.109,11.66,8.538],"to":[6.469,15.22,9.21],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 2","from":[6.511,11.88,6.779],"to":[6.922,15.12,7.474],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 2","from":[6.511,11.9,8.538],"to":[6.922,15.22,9.21],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 3","from":[6.913,12.1,6.779],"to":[7.375,15.02,7.474],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 3","from":[6.913,12.14,8.538],"to":[7.375,15.22,9.21],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 4","from":[7.393,11.77,6.779],"to":[7.752,14.92,7.474],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 4","from":[7.393,11.82,8.538],"to":[7.752,15.22,9.21],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 5","from":[7.795,11.99,6.779],"to":[8.205,14.82,7.474],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 5","from":[7.795,12.06,8.538],"to":[8.205,15.22,9.21],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 6","from":[8.197,11.66,6.779],"to":[8.659,15.22,7.474],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 6","from":[8.197,11.74,8.538],"to":[8.659,15.22,9.21],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 7","from":[8.676,11.88,6.779],"to":[9.035,15.12,7.474],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 7","from":[8.676,11.98,8.538],"to":[9.035,15.22,9.21],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 8","from":[9.078,12.1,6.779],"to":[9.489,15.02,7.474],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 8","from":[9.078,11.66,8.538],"to":[9.489,15.22,9.21],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Head front reed 9","from":[9.48,11.77,6.779],"to":[9.942,14.92,7.474],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Head rear reed 9","from":[9.48,11.9,8.538],"to":[9.942,15.22,9.21],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Head edge reed","from":[5.979,11.76,7.283],"to":[6.71,15.05,8.717],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Head edge reed","from":[9.29,11.76,7.283],"to":[10.021,15.05,8.717],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso core","from":[6.622,7.63,7.15],"to":[9.378,11.56,8.85],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 1","from":[6.393,7.35,6.91],"to":[6.737,11.9,7.53],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 1","from":[6.393,7.35,8.48],"to":[6.737,11.9,9.08],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 2","from":[6.778,7.57,6.91],"to":[7.172,11.8,7.53],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 2","from":[6.778,7.59,8.48],"to":[7.172,11.9,9.08],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 3","from":[7.164,7.79,6.91],"to":[7.606,11.7,7.53],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 3","from":[7.164,7.83,8.48],"to":[7.606,11.9,9.08],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 4","from":[7.623,7.46,6.91],"to":[7.967,11.6,7.53],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 4","from":[7.623,7.51,8.48],"to":[7.967,11.9,9.08],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 5","from":[8.008,7.68,6.91],"to":[8.402,11.5,7.53],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 5","from":[8.008,7.75,8.48],"to":[8.402,11.9,9.08],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 6","from":[8.394,7.35,6.91],"to":[8.836,11.9,7.53],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 6","from":[8.394,7.43,8.48],"to":[8.836,11.9,9.08],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 7","from":[8.853,7.57,6.91],"to":[9.197,11.8,7.53],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 7","from":[8.853,7.67,8.48],"to":[9.197,11.9,9.08],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso front reed 8","from":[9.238,7.79,6.91],"to":[9.632,11.7,7.53],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso rear reed 8","from":[9.238,7.35,8.48],"to":[9.632,11.9,9.08],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso edge reed","from":[6.278,7.45,7.36],"to":[6.901,11.73,8.64],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Torso edge reed","from":[9.099,7.45,7.36],"to":[9.722,11.73,8.64],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Neck tie","from":[6.13,11.57,6.8],"to":[9.87,11.83,9.2],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Neck tie upper turn","from":[6.149,11.81,6.812],"to":[9.851,11.98,9.188],"faces":{"north":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"south":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"east":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"west":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"up":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"down":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"}}},
+    {"name":"Neck tie knot","from":[7.975,11.59,6.62],"to":[8.285,11.9,6.87],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Sleeve core","from":[5.876,5.48,7.375],"to":[6.984,10.56,8.625],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 1","from":[5.791,5.2,7.199],"to":[6.013,10.9,7.655],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 1","from":[5.791,5.2,8.353],"to":[6.013,10.9,8.794],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 2","from":[6.039,5.42,7.199],"to":[6.293,10.8,7.655],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 2","from":[6.039,5.44,8.353],"to":[6.293,10.9,8.794],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 3","from":[6.287,5.64,7.199],"to":[6.573,10.7,7.655],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 3","from":[6.287,5.68,8.353],"to":[6.573,10.9,8.794],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 4","from":[6.583,5.31,7.199],"to":[6.805,10.6,7.655],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 4","from":[6.583,5.36,8.353],"to":[6.805,10.9,8.794],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 5","from":[6.831,5.53,7.199],"to":[7.085,10.5,7.655],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 5","from":[6.831,5.6,8.353],"to":[7.085,10.9,8.794],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve edge reed","from":[5.737,5.3,7.53],"to":[5.988,10.73,8.47],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve edge reed","from":[6.872,5.3,7.53],"to":[7.123,10.73,8.47],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand core","from":[5.863,4.3,7.447],"to":[6.997,5.35,8.553],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 1","from":[5.777,4.02,7.292],"to":[6.003,5.69,7.695],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand rear reed 1","from":[5.777,4.02,8.312],"to":[6.003,5.69,8.702],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 2","from":[6.03,4.24,7.292],"to":[6.29,5.59,7.695],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 3","from":[6.284,4.46,7.292],"to":[6.576,5.49,7.695],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand rear reed 3","from":[6.284,4.5,8.312],"to":[6.576,5.69,8.702],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 4","from":[6.587,4.13,7.292],"to":[6.813,5.39,7.695],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 5","from":[6.84,4.35,7.292],"to":[7.1,5.29,7.695],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand rear reed 5","from":[6.84,4.42,8.312],"to":[7.1,5.69,8.702],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand edge reed","from":[5.721,4.12,7.584],"to":[5.978,5.52,8.416],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand edge reed","from":[6.882,4.12,7.584],"to":[7.139,5.52,8.416],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Wrist tie","from":[5.67,5.45,7.14],"to":[7.19,5.71,8.86],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Wrist tie upper turn","from":[5.678,5.69,7.149],"to":[7.182,5.86,8.851],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"south":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"east":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"west":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"up":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"down":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"}}},
+    {"name":"Wrist tie knot","from":[6.405,5.47,6.96],"to":[6.715,5.78,7.21],"rotation":{"origin":[6.43,10.88,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Leg core","from":[6.615,1.33,7.482],"to":[7.505,6.37,8.518],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 1","from":[6.547,1.05,7.335],"to":[6.725,6.71,7.713],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg rear reed 1","from":[6.547,1.05,8.293],"to":[6.725,6.71,8.659],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 2","from":[6.746,1.27,7.335],"to":[6.95,6.61,7.713],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 3","from":[6.946,1.49,7.335],"to":[7.174,6.51,7.713],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg rear reed 3","from":[6.946,1.53,8.293],"to":[7.174,6.71,8.659],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 4","from":[7.183,1.16,7.335],"to":[7.361,6.41,7.713],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 5","from":[7.382,1.38,7.335],"to":[7.586,6.31,7.713],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg rear reed 5","from":[7.382,1.45,8.293],"to":[7.586,6.71,8.659],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg edge reed","from":[6.504,1.15,7.61],"to":[6.705,6.54,8.39],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg edge reed","from":[7.415,1.15,7.61],"to":[7.617,6.54,8.39],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Ankle tie","from":[6.455,3,7.28],"to":[7.665,3.26,8.72],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Ankle tie upper turn","from":[6.461,3.24,7.287],"to":[7.659,3.41,8.713],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"south":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"east":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"west":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"up":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"down":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"}}},
+    {"name":"Ankle tie knot","from":[7.035,3.02,7.1],"to":[7.345,3.33,7.35],"rotation":{"origin":[7.0600000000000005,6.45,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Skirt core","from":[6.103,5.18,7.065],"to":[7.817,7.79,8.935],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 1","from":[5.973,4.9,6.801],"to":[6.315,8.13,7.483],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt rear reed 1","from":[5.973,4.9,8.528],"to":[6.315,8.13,9.188],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 2","from":[6.356,5.12,6.801],"to":[6.748,8.03,7.483],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 3","from":[6.74,5.34,6.801],"to":[7.18,7.93,7.483],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt rear reed 3","from":[6.74,5.38,8.528],"to":[7.18,8.13,9.188],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 4","from":[7.197,5.01,6.801],"to":[7.539,7.83,7.483],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 5","from":[7.58,5.23,6.801],"to":[7.972,7.73,7.483],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt rear reed 5","from":[7.58,5.3,8.528],"to":[7.972,8.13,9.188],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt edge reed","from":[5.889,5,7.296],"to":[6.277,7.96,8.704],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt edge reed","from":[7.643,5,7.296],"to":[8.031,7.96,8.704],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve core","from":[9.016,5.48,7.375],"to":[10.124,10.56,8.625],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 1","from":[8.931,5.2,7.199],"to":[9.153,10.9,7.655],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 1","from":[8.931,5.2,8.353],"to":[9.153,10.9,8.794],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 2","from":[9.179,5.42,7.199],"to":[9.433,10.8,7.655],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 2","from":[9.179,5.44,8.353],"to":[9.433,10.9,8.794],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 3","from":[9.427,5.64,7.199],"to":[9.713,10.7,7.655],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 3","from":[9.427,5.68,8.353],"to":[9.713,10.9,8.794],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 4","from":[9.723,5.31,7.199],"to":[9.945,10.6,7.655],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 4","from":[9.723,5.36,8.353],"to":[9.945,10.9,8.794],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve front reed 5","from":[9.971,5.53,7.199],"to":[10.225,10.5,7.655],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve rear reed 5","from":[9.971,5.6,8.353],"to":[10.225,10.9,8.794],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve edge reed","from":[8.877,5.3,7.53],"to":[9.128,10.73,8.47],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Sleeve edge reed","from":[10.012,5.3,7.53],"to":[10.263,10.73,8.47],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand core","from":[9.003,4.3,7.447],"to":[10.137,5.35,8.553],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 1","from":[8.917,4.02,7.292],"to":[9.143,5.69,7.695],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand rear reed 1","from":[8.917,4.02,8.312],"to":[9.143,5.69,8.702],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 2","from":[9.17,4.24,7.292],"to":[9.43,5.59,7.695],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 3","from":[9.424,4.46,7.292],"to":[9.716,5.49,7.695],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand rear reed 3","from":[9.424,4.5,8.312],"to":[9.716,5.69,8.702],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 4","from":[9.727,4.13,7.292],"to":[9.953,5.39,7.695],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand front reed 5","from":[9.98,4.35,7.292],"to":[10.24,5.29,7.695],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand rear reed 5","from":[9.98,4.42,8.312],"to":[10.24,5.69,8.702],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand edge reed","from":[8.861,4.12,7.584],"to":[9.118,5.52,8.416],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Frayed hand edge reed","from":[10.022,4.12,7.584],"to":[10.279,5.52,8.416],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Wrist tie","from":[8.81,5.45,7.14],"to":[10.33,5.71,8.86],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Wrist tie upper turn","from":[8.818,5.69,7.149],"to":[10.322,5.86,8.851],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"south":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"east":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"west":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"up":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"down":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"}}},
+    {"name":"Wrist tie knot","from":[9.545,5.47,6.96],"to":[9.855,5.78,7.21],"rotation":{"origin":[9.57,10.88,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Leg core","from":[8.495,1.33,7.482],"to":[9.385,6.37,8.518],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 1","from":[8.427,1.05,7.335],"to":[8.605,6.71,7.713],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg rear reed 1","from":[8.427,1.05,8.293],"to":[8.605,6.71,8.659],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 2","from":[8.626,1.27,7.335],"to":[8.83,6.61,7.713],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 3","from":[8.826,1.49,7.335],"to":[9.054,6.51,7.713],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg rear reed 3","from":[8.826,1.53,8.293],"to":[9.054,6.71,8.659],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 4","from":[9.063,1.16,7.335],"to":[9.241,6.41,7.713],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg front reed 5","from":[9.262,1.38,7.335],"to":[9.466,6.31,7.713],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg rear reed 5","from":[9.262,1.45,8.293],"to":[9.466,6.71,8.659],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg edge reed","from":[8.383,1.15,7.61],"to":[8.585,6.54,8.39],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Leg edge reed","from":[9.295,1.15,7.61],"to":[9.496,6.54,8.39],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Ankle tie","from":[8.335,3,7.28],"to":[9.545,3.26,8.72],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Ankle tie upper turn","from":[8.341,3.24,7.287],"to":[9.539,3.41,8.713],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"south":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"east":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"west":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"up":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"},"down":{"uv":[0.25,12.25,3.75,15.75],"texture":"#straw"}}},
+    {"name":"Ankle tie knot","from":[8.915,3.02,7.1],"to":[9.225,3.33,7.35],"rotation":{"origin":[8.94,6.45,8],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Skirt core","from":[8.183,5.18,7.065],"to":[9.897,7.79,8.935],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 1","from":[8.053,4.9,6.801],"to":[8.395,8.13,7.483],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt rear reed 1","from":[8.053,4.9,8.528],"to":[8.395,8.13,9.188],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 2","from":[8.436,5.12,6.801],"to":[8.828,8.03,7.483],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 3","from":[8.82,5.34,6.801],"to":[9.26,7.93,7.483],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt rear reed 3","from":[8.82,5.38,8.528],"to":[9.26,8.13,9.188],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 4","from":[9.277,5.01,6.801],"to":[9.619,7.83,7.483],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt front reed 5","from":[9.66,5.23,6.801],"to":[10.052,7.73,7.483],"faces":{"north":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"south":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"east":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"west":{"uv":[0.25,0.25,3.75,3.75],"texture":"#straw"},"up":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"},"down":{"uv":[0.25,8.25,3.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt rear reed 5","from":[9.66,5.3,8.528],"to":[10.052,8.13,9.188],"faces":{"north":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"south":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"east":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"west":{"uv":[4.25,0.25,7.75,3.75],"texture":"#straw"},"up":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"},"down":{"uv":[4.25,8.25,7.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt edge reed","from":[7.969,5,7.296],"to":[8.357,7.96,8.704],"faces":{"north":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"south":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"east":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"west":{"uv":[8.25,0.25,11.75,3.75],"texture":"#straw"},"up":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"},"down":{"uv":[8.25,8.25,11.75,11.75],"texture":"#straw"}}},
+    {"name":"Skirt edge reed","from":[9.723,5,7.296],"to":[10.111,7.96,8.704],"faces":{"north":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"south":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"east":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"west":{"uv":[12.25,0.25,15.75,3.75],"texture":"#straw"},"up":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"},"down":{"uv":[12.25,8.25,15.75,11.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward left hip","from":[5.443,9.602,6.763],"to":[10.557,9.757,6.917],"rotation":{"origin":[8,9.68,6.84],"axis":"z","angle":45},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward left hip","from":[5.443,9.602,9.082],"to":[10.557,9.757,9.238],"rotation":{"origin":[8,9.68,9.16],"axis":"z","angle":45},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward left hip side return","from":[6.153,7.833,6.763],"to":[6.308,7.988,9.238],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward left hip side return","from":[9.692,11.372,6.763],"to":[9.848,11.527,9.238],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward right hip","from":[5.448,9.57,6.65],"to":[10.552,9.71,6.79],"rotation":{"origin":[8,9.64,6.72],"axis":"z","angle":-45},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward right hip","from":[5.448,9.57,9.21],"to":[10.552,9.71,9.35],"rotation":{"origin":[8,9.64,9.28],"axis":"z","angle":-45},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward right hip side return","from":[6.16,11.34,6.65],"to":[6.3,11.48,9.35],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Chest crossing toward right hip side return","from":[9.7,7.8,6.65],"to":[9.84,7.94,9.35],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose chest pass","from":[6.031,8.53,6.695],"to":[9.969,8.65,6.815],"rotation":{"origin":[8,8.59,6.755],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose chest pass","from":[6.031,8.53,9.185],"to":[9.969,8.65,9.305],"rotation":{"origin":[8,8.59,9.245],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose chest pass side return","from":[6.16,7.793,6.695],"to":[6.28,7.913,9.305],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose chest pass side return","from":[9.72,9.267,6.695],"to":[9.84,9.387,9.305],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"High waist turn","from":[5.858,7.89,6.635],"to":[10.142,8.01,6.755],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"High waist turn","from":[5.858,7.89,9.245],"to":[10.142,8.01,9.365],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"High waist turn side return","from":[5.84,7.89,6.635],"to":[5.96,8.01,9.365],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"High waist turn side return","from":[10.04,7.89,6.635],"to":[10.16,8.01,9.365],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn","from":[5.824,7.62,6.67],"to":[10.176,7.78,6.83],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn","from":[5.824,7.62,9.17],"to":[10.176,7.78,9.33],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn side return","from":[5.8,7.62,6.67],"to":[5.96,7.78,9.33],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn side return","from":[10.04,7.62,6.67],"to":[10.2,7.78,9.33],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn","from":[5.851,7.42,6.65],"to":[10.149,7.56,6.79],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn","from":[5.851,7.42,9.21],"to":[10.149,7.56,9.35],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn side return","from":[5.83,7.42,6.65],"to":[5.97,7.56,9.35],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Waist turn side return","from":[10.03,7.42,6.65],"to":[10.17,7.56,9.35],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Lower waist turn","from":[5.866,7.218,6.688],"to":[10.134,7.343,6.813],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Lower waist turn","from":[5.866,7.218,9.188],"to":[10.134,7.343,9.313],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Lower waist turn side return","from":[5.848,7.218,6.688],"to":[5.973,7.343,9.313],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Lower waist turn side return","from":[10.027,7.218,6.688],"to":[10.152,7.343,9.313],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Slanted waist turn","from":[5.642,7.52,6.615],"to":[10.358,7.64,6.735],"rotation":{"origin":[8,7.58,6.675000000000001],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Slanted waist turn","from":[5.642,7.52,9.265],"to":[10.358,7.64,9.385],"rotation":{"origin":[8,7.58,9.325],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Slanted waist turn side return","from":[5.8,8.406,6.615],"to":[5.92,8.526,9.385],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Slanted waist turn side return","from":[10.08,6.634,6.615],"to":[10.2,6.754,9.385],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose skirt winding","from":[5.646,6.23,6.67],"to":[10.354,6.37,6.81],"rotation":{"origin":[8,6.3,6.74],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose skirt winding","from":[5.646,6.23,9.19],"to":[10.354,6.37,9.33],"rotation":{"origin":[8,6.3,9.26],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose skirt winding side return","from":[5.8,5.348,6.67],"to":[5.94,5.488,9.33],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Loose skirt winding side return","from":[10.06,7.112,6.67],"to":[10.2,7.252,9.33],"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Low skirt winding","from":[5.671,5.835,6.6],"to":[10.329,5.965,6.73],"rotation":{"origin":[8,5.9,6.665],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Low skirt winding","from":[5.671,5.835,9.27],"to":[10.329,5.965,9.4],"rotation":{"origin":[8,5.9,9.335],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Low skirt winding side return","from":[5.825,4.961,6.6],"to":[5.955,5.091,9.4],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Low skirt winding side return","from":[10.045,6.709,6.6],"to":[10.175,6.839,9.4],"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}},
+    {"name":"Offset red knot","from":[8.52,7.48,6.455],"to":[8.86,7.77,6.705],"rotation":{"origin":[8.69,7.62,6.58],"axis":"z","angle":22.5},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Red cord end","from":[8.725,6.8,6.515],"to":[8.855,7.62,6.645],"rotation":{"origin":[8.72,7.58,6.58],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"south":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"east":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"west":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"up":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"},"down":{"uv":[4.25,4.25,7.75,7.75],"texture":"#straw"}}},
+    {"name":"Red cord end","from":[8.5,7.04,6.525],"to":[8.62,7.64,6.655],"rotation":{"origin":[8.69,7.57,6.59],"axis":"z","angle":22.5},"faces":{"north":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"south":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"east":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"west":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"up":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"},"down":{"uv":[0.25,4.25,3.75,7.75],"texture":"#straw"}}}
+  ],
+  "groups": [
+    {
+      "name": "Straw body",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "children": [
+        {
+          "name": "Head",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "name": "Torso",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "name": "Skirt",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146
+          ]
+        },
+        {
+          "name": "Arm - model left",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "Arm - model right",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ]
+        },
+        {
+          "name": "Leg - model left",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ]
+        },
+        {
+          "name": "Leg - model right",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bindings",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "children": [
+        {
+          "name": "Neck",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "name": "Wrist - model left",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            67,
+            68,
+            69
+          ]
+        },
+        {
+          "name": "Wrist - model right",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            119,
+            120,
+            121
+          ]
+        },
+        {
+          "name": "Ankle - model left",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            81,
+            82,
+            83
+          ]
+        },
+        {
+          "name": "Ankle - model right",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            133,
+            134,
+            135
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Red string",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "children": [
+        {
+          "name": "Chest crossings",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158
+          ]
+        },
+        {
+          "name": "Waist turns",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178
+          ]
+        },
+        {
+          "name": "Lower wraps",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186
+          ]
+        },
+        {
+          "name": "Knot and loose ends",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "children": [
+            187,
+            188,
+            189
+          ]
+        }
+      ]
+    }
+  ]
+}

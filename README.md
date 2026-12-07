@@ -41,7 +41,7 @@ Add `-Offline` after dependencies have been cached. The helper respects existing
 - `1`: doll/spell menu; mouse wheel selects, left click confirms, right click/Esc returns.
 - `2`: parasite doll action.
 - `3`: heart bond action.
-- `H`: separate HUD editor; drag panels and adjust their scale.
+- The HUD automatically fits the GUI. Cooldowns follow the bond panel, and recipient statuses stay above the hotbar.
 
 Keys can be changed in Minecraft Controls. Keep client and server mod versions compatible.
 
