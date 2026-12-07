@@ -1,1 +1,41 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"thida:item/narotra_doll"}}
+{
+  "parent": "thida:item/spell_state/narotra_body",
+  "overrides": [
+    {
+      "predicate": {
+        "thida:spell_state": 1
+      },
+      "model": "thida:item/spell_state/narotra_linked"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 2
+      },
+      "model": "thida:item/spell_state/narotra_paused"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 3
+      },
+      "model": "thida:item/spell_state/narotra_cooldown"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 4
+      },
+      "model": "thida:item/spell_state/narotra_shield"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 5
+      },
+      "model": "thida:item/spell_state/narotra_cleanse"
+    },
+    {
+      "predicate": {
+        "thida:spell_state": 6
+      },
+      "model": "thida:item/spell_state/narotra_renewal"
+    }
+  ]
+}

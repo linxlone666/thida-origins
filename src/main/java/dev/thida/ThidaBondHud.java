@@ -2,12 +2,12 @@ package dev.thida;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +21,8 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 @EventBusSubscriber(modid = "thida", value = Dist.CLIENT)
 public final class ThidaBondHud {
   private static final Map<UUID, PlayerSkin> SKINS = new HashMap<>();
+  private static final int DETAIL_X = 57;
+  private static final double RECIPIENT_SCALE = .9;
 
   private record Row(String kind, CompoundTag data) {}
 
@@ -53,27 +55,6 @@ public final class ThidaBondHud {
     return result;
   }
 
-  private static int x() {
-    return ThidaHudConfig.BOND_X.get();
-  }
-
-  private static int y() {
-    return ThidaHudConfig.BOND_Y.get();
-  }
-
-  public static int avoidOverlap(int x, int y, int width, int height) {
-    int count = rows().size();
-    boolean editor = Minecraft.getInstance().screen instanceof ThidaHudEditor;
-    if (count == 0 && !editor) return y;
-    var area = bondBounds(editor);
-    return x < area.x() + area.width()
-            && x + width > area.x()
-            && y < area.y() + area.height()
-            && y + height > area.y()
-        ? area.y() + area.height() + 6
-        : y;
-  }
-
   @SubscribeEvent
   public static void render(RenderGuiEvent.Post event) {
     var mc = Minecraft.getInstance();
@@ -81,25 +62,11 @@ public final class ThidaBondHud {
         || mc.options.hideGui
         || mc.screen != null
         || !ThidaHudConfig.VISIBLE.get()) return;
-    drawBonds(event.getGuiGraphics(), false);
-    drawRecipient(event.getGuiGraphics(), false);
-  }
-
-  private static ArrayList<Row> displayedRows(boolean preview) {
-    if (!preview) return rows();
-    var result = new ArrayList<Row>();
-    String[] kinds = {"narotra_doll", "nilakan_doll", "parasite", "heart"};
-    for (int i = 0; i < kinds.length; i++) {
-      var n = new CompoundTag();
-      n.putString("id", Minecraft.getInstance().player.getUUID().toString());
-      n.putString("name", i == 0 ? "Mai" : "LongTargetName_ผู้เล่นชื่อยาวมาก");
-      n.putFloat("hp", i == 0 ? 18 : 1234);
-      n.putFloat("maxHp", i == 0 ? 20 : 9999);
-      n.putBoolean("available", i != 2);
-      n.putString("status", ThidaMessages.text("hud.thida.offline"));
-      result.add(new Row(kinds[i], n));
-    }
-    return result;
+    var statuses = recipientStatuses();
+    var flow = recipientFlow(statuses);
+    var recipient = statuses.isEmpty() ? null : recipientBounds(flow);
+    drawBonds(event.getGuiGraphics(), rows(), recipient);
+    if (recipient != null) drawRecipient(event.getGuiGraphics(), statuses, flow, recipient);
   }
 
   private static String icon(Row row) {
@@ -119,10 +86,9 @@ public final class ThidaBondHud {
     return digitWidth * digits * 2 + ThidaGui.width(" / ");
   }
 
-  private static int bondWidth(boolean preview) {
-    var font = Minecraft.getInstance().font;
+  private static int bondWidth(List<Row> rows) {
     int wanted = ThidaGui.width(ThidaMessages.text("ui.thida.bondhud.drawbonds.4")) + 14;
-    for (var row : displayedRows(preview)) {
+    for (var row : rows) {
       int name = ThidaGui.width(row.data().getString("name"));
       int detail =
           ThidaGui.width(ThidaMessages.text("hud.thida.kind." + icon(row)))
@@ -130,40 +96,38 @@ public final class ThidaBondHud {
               + (row.data().getBoolean("available")
                   ? numberWidth(row.data())
                   : ThidaGui.width(row.data().getString("status")));
-      wanted = Math.max(wanted, 54 + Math.max(name, detail));
+      wanted = Math.max(wanted, DETAIL_X + 7 + Math.max(name, detail));
     }
-    return HudPacking.limit(
-        wanted, 158, ThidaHudLayout.available(ThidaHudConfig.BOND_SCALE.get(), 224));
+    return HudPacking.limit(wanted, 158, ThidaHudLayout.available(1, 232));
   }
 
-  static ThidaHudLayout.Bounds bondBounds(boolean preview) {
-    int height = 21 + displayedRows(preview).size() * 34;
-    var area =
-        ThidaHudLayout.fit(x(), y(), bondWidth(preview), height, ThidaHudConfig.BOND_SCALE.get());
-    if (!recipientStatuses(preview).isEmpty()) {
-      var recipient = recipientBounds(preview);
-      if (area.x() < recipient.x() + recipient.width()
-          && area.x() + area.width() > recipient.x()
-          && area.y() < recipient.y() + recipient.height()
-          && area.y() + area.height() > recipient.y()
-          && recipient.y() - area.y() > 60)
-        area =
-            ThidaHudLayout.fit(
-                area.x(),
-                area.y(),
-                bondWidth(preview),
-                height,
-                Math.min(area.scale(), (recipient.y() - area.y() - 6) / (double) height));
-    }
+  static ThidaHudLayout.Bounds visibleBondBounds(ThidaHudLayout.Bounds recipient) {
+    var rows = rows();
+    return rows.isEmpty() ? null : bondBounds(rows.size(), bondWidth(rows), recipient);
+  }
+
+  private static ThidaHudLayout.Bounds bondBounds(
+      int rowCount, int width, ThidaHudLayout.Bounds recipient) {
+    int height = 21 + rowCount * 34;
+    int margin = ThidaHudLayout.TOP_LEFT_MARGIN;
+    var window = Minecraft.getInstance().getWindow();
+    // Keep the corner anchor by fitting to whichever side of the crosshair has more room.
+    double scale = Math.min(1, Math.max(
+        Math.max(1, window.getGuiScaledWidth() / 2 - 13 - margin) / (double) width,
+        Math.max(1, window.getGuiScaledHeight() / 2 - 13 - margin) / (double) height));
+    var area = ThidaHudLayout.fit(margin, margin, width, height, scale);
+    if (recipient != null && area.overlaps(recipient) && recipient.y() > margin + 6)
+      return ThidaHudLayout.fit(
+          area.x(), area.y(), width, height,
+          Math.min(area.scale(), (recipient.y() - area.y() - 6) / (double) height));
     return area;
   }
 
-  static void drawBonds(GuiGraphics g, boolean preview) {
-    var mc = Minecraft.getInstance();
-    var rows = displayedRows(preview);
+  private static void drawBonds(GuiGraphics g, List<Row> rows, ThidaHudLayout.Bounds recipient) {
     if (rows.isEmpty()) return;
-    int width = bondWidth(preview);
-    var area = bondBounds(preview);
+    var mc = Minecraft.getInstance();
+    int width = bondWidth(rows);
+    var area = bondBounds(rows.size(), width, recipient);
     g.pose().pushPose();
     g.pose().translate(area.x(), area.y(), 0);
     g.pose().scale(area.scale(), area.scale(), 1);
@@ -175,23 +139,38 @@ public final class ThidaBondHud {
       var row = rows.get(i);
       var n = row.data();
       int ry = 19 + i * 34;
-      ThidaGui.icon(g, icon(row), 5, ry + 7, 1);
+      int room = width - DETAIL_X - 7;
+      boolean available = n.getBoolean("available");
+      if (row.kind().equals("heart")) {
+        ThidaGui.icon(g, "heart", 11, ry + 7, 1);
+      } else {
+        String doll = row.kind().equals("parasite") ? "parasite_doll" : row.kind();
+        int state = ThidaDollModels.PLAIN;
+        if (ThidaTooltips.passive(doll)) {
+          if (n.hasUUID("itemInstance"))
+            state =
+                ThidaHudState.dollVisualState(
+                    mc.player.getStringUUID(), doll, n.getUUID("itemInstance"));
+        }
+        ThidaDollModels.draw(g, doll, state, 4, ry, 30);
+      }
       try {
-        PlayerFaceRenderer.draw(g, skin(UUID.fromString(n.getString("id"))), 25, ry + 4, 18);
+        g.fill(34, ry + 5, 54, ry + 25, 0xFF8B604A);
+        PlayerFaceRenderer.draw(g, skin(UUID.fromString(n.getString("id"))), 35, ry + 6, 18);
       } catch (IllegalArgumentException ignored) {
       }
-      ThidaGui.text(g, n.getString("name"), 49, ry + 2, width - 56, ThidaHudTheme.INK);
+      ThidaGui.text(g, n.getString("name"), DETAIL_X, ry + 2, room, ThidaHudTheme.INK);
       String kind = ThidaMessages.text("hud.thida.kind." + icon(row));
-      boolean available = n.getBoolean("available");
       String value =
           available
               ? String.format(
                   java.util.Locale.ROOT, "%.0f / %.0f", n.getFloat("hp"), n.getFloat("maxHp"))
               : n.getString("status");
       if (!available && value.isBlank()) value = ThidaMessages.text("hud.thida.paused");
-      int valueWidth = Math.min(width - 56, available ? numberWidth(n) : ThidaGui.width(value));
+      int valueWidth =
+          Math.min(Math.max(0, room - 30), available ? numberWidth(n) : ThidaGui.width(value));
       ThidaGui.text(
-          g, kind, 49, ry + 15, Math.max(0, width - 62 - valueWidth), ThidaHudTheme.SECONDARY);
+          g, kind, DETAIL_X, ry + 15, Math.max(0, room - 6 - valueWidth), ThidaHudTheme.SECONDARY);
       ThidaGui.fittedText(
           g,
           value,
@@ -201,15 +180,15 @@ public final class ThidaBondHud {
           available ? ThidaHudTheme.ACTIVE : ThidaHudTheme.RESTING);
       if (available) {
         float health = n.getFloat("maxHp") > 0 ? n.getFloat("hp") / n.getFloat("maxHp") : 0;
-        ThidaHudTheme.bar(g, 49, ry + 28, Math.min(108, width - 56), health, ThidaHudTheme.ACTIVE);
+        ThidaHudTheme.bar(g, DETAIL_X, ry + 28, Math.min(108, room), health, ThidaHudTheme.ACTIVE);
       } else {
         // Never present cached offline HP as a current measurement.
         ThidaGui.text(
             g,
             ThidaMessages.text("hud.thida.hp_unknown"),
-            49,
+            DETAIL_X,
             ry + 26,
-            width - 56,
+            room,
             ThidaHudTheme.SECONDARY);
       }
     }
@@ -218,10 +197,10 @@ public final class ThidaBondHud {
 
   private record Status(String icon, String label, long ticks) {}
 
-  private static ArrayList<Status> recipientStatuses(boolean preview) {
+  private static ArrayList<Status> recipientStatuses() {
     var data = ThidaHudState.snapshot().getCompound("recipient");
     var result = new ArrayList<Status>();
-    if (preview || data.getBoolean("active"))
+    if (data.getBoolean("active"))
       result.add(
           new Status(
               "heart",
@@ -231,43 +210,34 @@ public final class ThidaBondHud {
     String[] keys = {"ward", "speed", "invulnerable"};
     String[] icons = {"ward", "speed", "shield"};
     for (int i = 0; i < keys.length; i++) {
-      long ticks =
-          preview
-              ? new long[] {3600, 1000, 100}[i]
-              : ThidaHudState.remaining(data.getLong(keys[i]));
+      long ticks = ThidaHudState.remaining(data.getLong(keys[i]));
       if (ticks > 0)
         result.add(new Status(icons[i], ThidaMessages.text("hud.thida.status." + keys[i]), ticks));
     }
     return result;
   }
 
-  private static HudPacking.Flow recipientFlow(boolean preview) {
+  private static HudPacking.Flow recipientFlow(List<Status> statuses) {
     var widths = new ArrayList<Integer>();
-    var font = Minecraft.getInstance().font;
-    for (var status : recipientStatuses(preview))
+    for (var status : statuses)
       widths.add(
           26
               + ThidaGui.width(status.label())
               + (status.ticks() > 0 ? ThidaGui.width(" 888:88") : 0));
-    return HudPacking.grid(
-        widths, ThidaHudLayout.available(ThidaHudConfig.RECIPIENT_SCALE.get(), 248), 5, 4, 23, 2);
+    return HudPacking.grid(widths, ThidaHudLayout.available(RECIPIENT_SCALE, 248), 5, 4, 23, 2);
   }
 
-  static ThidaHudLayout.Bounds recipientBounds() {
-    return recipientBounds(Minecraft.getInstance().screen instanceof ThidaHudEditor);
+  static ThidaHudLayout.Bounds visibleRecipientBounds() {
+    var statuses = recipientStatuses();
+    return statuses.isEmpty() ? null : recipientBounds(recipientFlow(statuses));
   }
 
-  private static ThidaHudLayout.Bounds recipientBounds(boolean preview) {
+  private static ThidaHudLayout.Bounds recipientBounds(HudPacking.Flow flow) {
     var window = Minecraft.getInstance().getWindow();
-    var flow = recipientFlow(preview);
-    double scale = ThidaHudConfig.RECIPIENT_SCALE.get();
-    int bottom =
-        Math.min(
-            window.getGuiScaledHeight() - 74,
-            window.getGuiScaledHeight() + ThidaHudConfig.RECIPIENT_Y.get());
+    double scale = RECIPIENT_SCALE;
+    int bottom = window.getGuiScaledHeight() - 80;
     int topLimit = window.getGuiScaledHeight() / 2 + 14;
     // At very small GUI sizes, fit between crosshair and the vanilla bars.
-    // Higher custom positions use the lane above the crosshair instead.
     if (bottom > topLimit)
       scale = Math.min(scale, (bottom - topLimit) / (double) Math.max(1, flow.height()));
     else scale = Math.min(scale, Math.max(1, bottom - 4) / (double) Math.max(1, flow.height()));
@@ -275,18 +245,15 @@ public final class ThidaBondHud {
     int width = (int) Math.ceil(flow.width() * scale);
     int height = (int) Math.ceil(flow.height() * scale);
     return ThidaHudLayout.fit(
-        (window.getGuiScaledWidth() - width) / 2 + ThidaHudConfig.RECIPIENT_X.get(),
+        (window.getGuiScaledWidth() - width) / 2,
         bottom - height,
         Math.max(1, flow.width()),
         Math.max(1, flow.height()),
         scale);
   }
 
-  static void drawRecipient(GuiGraphics g, boolean preview) {
-    var statuses = recipientStatuses(preview);
-    if (statuses.isEmpty()) return;
-    var flow = recipientFlow(preview);
-    var area = recipientBounds(preview);
+  private static void drawRecipient(
+      GuiGraphics g, List<Status> statuses, HudPacking.Flow flow, ThidaHudLayout.Bounds area) {
     g.pose().pushPose();
     g.pose().translate(area.x(), area.y(), 0);
     g.pose().scale(area.scale(), area.scale(), 1);
@@ -312,12 +279,5 @@ public final class ThidaBondHud {
             true);
     }
     g.pose().popPose();
-  }
-
-  /** Compatibility entry point for existing HUD commands. */
-  public static final class PositionScreen extends ThidaHudEditor {
-    public PositionScreen(Screen parent) {
-      super(parent);
-    }
   }
 }

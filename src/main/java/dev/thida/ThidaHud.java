@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,23 +13,9 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 @EventBusSubscriber(modid = "thida", value = Dist.CLIENT)
 public final class ThidaHud {
-  private static final int BADGE_HEIGHT = 35;
-  private static final String[] LINKS = {"nilakan_doll", "narotra_doll", "parasite", "heart"};
-  private static final String[] NAMES = {
-    ThidaMessages.text("ui.thida.client.choices.2"),
-    ThidaMessages.text("ui.thida.client.choices.1"),
-    ThidaMessages.text("ui.thida.debug.label.1"),
-    ThidaMessages.text("ui.thida.hud.labels.1")
-  };
+  private static final int BADGE_HEIGHT = 43;
   private static CompoundTag previous;
   private static long revision = -1;
-  private static String notice = "";
-  private static int noticeTicks;
-
-  public static void preview() {
-    if (Minecraft.getInstance().level != null)
-      Minecraft.getInstance().setScreen(new ThidaHudEditor(null));
-  }
 
   public static String cooldown(String key) {
     long ticks =
@@ -47,7 +31,6 @@ public final class ThidaHud {
     ThidaHudState.acceptRuen(null);
     previous = null;
     revision = -1;
-    noticeTicks = 0;
   }
 
   @SubscribeEvent
@@ -55,7 +38,6 @@ public final class ThidaHud {
     Minecraft mc = Minecraft.getInstance();
     if (mc.player == null || mc.level == null || mc.isPaused()) return;
     ThidaHudState.tick();
-    if (noticeTicks > 0) noticeTicks--;
     if (revision == ThidaHudState.revision()) return;
     revision = ThidaHudState.revision();
     CompoundTag next = ThidaHudState.snapshot();
@@ -65,89 +47,30 @@ public final class ThidaHud {
   }
 
   private static void detectChanges(CompoundTag old, CompoundTag next) {
-    // Emit at most one cue per update, prioritizing protection and broken links.
-    if (old.getLong("invulnerable") == 0 && next.getLong("invulnerable") > 0) {
-      cue(ThidaMessages.text("ui.thida.hud.detectchanges.1"), SoundEvents.TOTEM_USE, 1);
-      return;
-    }
-    for (int i = 0; i < LINKS.length; i++) {
-      String before = old.getCompound(LINKS[i]).getString("id");
-      String after = next.getCompound(LINKS[i]).getString("id");
-      if (!before.isEmpty() && after.isEmpty()) {
-        cue(
-            NAMES[i] + ThidaMessages.text("ui.thida.hud.detectchanges.2"),
-            SoundEvents.ITEM_BREAK,
-            0.8F);
+    if (!next.getBoolean("thida")) return;
+    var before = old.getCompound("cooldowns");
+    var after = next.getCompound("cooldowns");
+    for (String key : before.getAllKeys())
+      if (before.getLong(key) > 0 && after.getLong(key) == 0) {
+        ThidaSpellSounds.ready();
         return;
       }
-      if (!after.isEmpty() && !before.equals(after)) {
-        cue(
-            NAMES[i] + " → " + next.getCompound(LINKS[i]).getString("name"),
-            SoundEvents.EXPERIENCE_ORB_PICKUP,
-            1.2F);
-        return;
-      }
-    }
-    if (!old.getBoolean("armed") && next.getBoolean("armed")) {
-      cue(
-          ThidaMessages.text("ui.thida.hud.detectchanges.5"),
-          SoundEvents.EXPERIENCE_ORB_PICKUP,
-          0.8F);
-      return;
-    }
-    if (!old.getString("guardian").equals(next.getString("guardian"))) {
-      cue(
-          next.getString("guardian").isEmpty()
-              ? ThidaMessages.text("ui.thida.hud.detectchanges.6")
-              : ThidaMessages.text("ui.thida.hud.detectchanges.7") + next.getString("guardian"),
-          SoundEvents.EXPERIENCE_ORB_PICKUP,
-          1);
-      return;
-    }
-    CompoundTag cds = next.getCompound("cooldowns"), prior = old.getCompound("cooldowns");
-    for (String key : prior.getAllKeys())
-      if (!key.equals("cd_domain_talisman")
-          && next.getBoolean("thida")
-          && prior.getLong(key) > 0
-          && cds.getLong(key) == 0) {
-        cue(
-            label(key) + ThidaMessages.text("ui.thida.hud.detectchanges.8"),
-            SoundEvents.PLAYER_LEVELUP,
-            1.4F);
-        return;
-      }
-  }
-
-  private static String label(String key) {
-    for (int i = 0; i < LINKS.length; i++)
-      if (key.contains(LINKS[i])) {
-        if (key.startsWith("cd_effect_"))
-          return NAMES[i]
-              + ThidaMessages.text("ui.thida.debug.label.5")
-              + (key.charAt(key.length() - 1) - '0' + 1);
-        return NAMES[i];
-      }
-    return key.contains("domain")
-        ? ThidaMessages.text("ui.thida.hud.label.1")
-        : ThidaMessages.text("ui.thida.debug.label.4");
-  }
-
-  private static void cue(String text, SoundEvent sound, float pitch) {
-    notice = text;
-    noticeTicks = 80;
-    if (ThidaHudConfig.SOUNDS.get() && Minecraft.getInstance().player != null)
-      Minecraft.getInstance()
-          .player
-          .playSound(sound, ThidaHudConfig.VOLUME.get().floatValue(), pitch);
   }
 
   private record Badge(
-      String icon, String key, HudTimeline.Phase phase, long ticks, int total, boolean sustained) {}
+      String icon,
+      String doll,
+      int spell,
+      HudTimeline.Phase phase,
+      long ticks,
+      int total,
+      boolean sustained) {}
 
   private static void add(
       List<Badge> badges,
       String icon,
-      String key,
+      String doll,
+      int spell,
       long active,
       long cd,
       int activeTotal,
@@ -158,7 +81,8 @@ public final class ThidaHud {
       badges.add(
           new Badge(
               icon,
-              key,
+              doll,
+              spell,
               phase,
               HudTimeline.shownTicks(active, cd),
               phase == HudTimeline.Phase.ACTIVE ? activeTotal : cdTotal,
@@ -173,100 +97,34 @@ public final class ThidaHud {
         || mc.getDebugOverlay().showDebugScreen()
         || mc.screen != null
         || !ThidaHudConfig.VISIBLE.get()) return;
-    draw(event.getGuiGraphics(), false);
+    draw(event.getGuiGraphics(), ThidaHudState.snapshot());
   }
 
-  static ThidaHudLayout.Bounds previewBounds() {
-    return bounds(sampleBadges());
-  }
-
-  static boolean previewContains(double mouseX, double mouseY) {
-    var area = previewBounds();
-    double x = (mouseX - area.x()) / area.scale(), y = (mouseY - area.y()) / area.scale();
-    for (var cell : flow(sampleBadges()).cells())
-      if (x >= cell.x()
-          && x < cell.x() + cell.width()
-          && y >= cell.y()
-          && y < cell.y() + BADGE_HEIGHT) return true;
-    return false;
-  }
-
-  static void previewOutline(net.minecraft.client.gui.GuiGraphics g) {
-    var area = previewBounds();
-    g.pose().pushPose();
-    g.pose().translate(area.x(), area.y(), 0);
-    g.pose().scale(area.scale(), area.scale(), 1);
-    for (var cell : flow(sampleBadges()).cells())
-      g.renderOutline(cell.x(), cell.y(), cell.width(), BADGE_HEIGHT, ThidaHudTheme.SELECTION);
-    g.pose().popPose();
-  }
-
-  private static List<Badge> sampleBadges() {
-    var result = new ArrayList<Badge>();
-    add(result, "speed", "", 500, 0, 400, 0, false);
-    add(result, "domain", "", 0, 300, 0, 200, false);
-    add(result, "heart", "", 0, 0, 0, 0, true);
-    return result;
-  }
-
-  private static HudPacking.Flow flow(List<Badge> badges) {
-    var font = Minecraft.getInstance().font;
+  private static ThidaHudLayout.Placement placement(List<Badge> badges) {
     var widths = new ArrayList<Integer>();
-    for (var badge : badges) widths.add(Math.max(34, ThidaGui.width("888:88") + 6));
-    return HudPacking.flow(
-        widths,
-        ThidaHudLayout.available(ThidaHudConfig.EFFECT_SCALE.get(), 248),
-        0,
-        4,
-        BADGE_HEIGHT,
-        ThidaHudConfig.ICONS_PER_ROW.get());
+    int timerWidth = ThidaGui.width("888:88") + 8;
+    for (var badge : badges)
+      widths.add(Math.max(badge.spell() >= 0 ? 47 : 37, timerWidth));
+    double scale = .9;
+    int columns = 6;
+    var flow =
+        HudPacking.flow(widths, ThidaHudLayout.available(scale, 248), 0, 4, BADGE_HEIGHT, columns);
+    var recipient = ThidaBondHud.visibleRecipientBounds();
+    var bond = ThidaBondHud.visibleBondBounds(recipient);
+    var panels = new ArrayList<ThidaHudLayout.Bounds>(2);
+    if (bond != null) panels.add(bond);
+    if (recipient != null) panels.add(recipient);
+    var window = Minecraft.getInstance().getWindow();
+    int sw = window.getGuiScaledWidth(), sh = window.getGuiScaledHeight();
+    if (bond != null)
+      return ThidaHudLayout.dockEffects(
+          sw, sh, bond, widths, columns, BADGE_HEIGHT, flow, scale, panels);
+    int margin = ThidaHudLayout.TOP_LEFT_MARGIN;
+    return new ThidaHudLayout.Placement(
+        flow, ThidaHudLayout.placeEffects(sw, sh, margin, margin, flow, scale, panels));
   }
 
-  private static ThidaHudLayout.Bounds bounds(List<Badge> badges) {
-    var flow = flow(badges);
-    var area =
-        ThidaHudLayout.fit(
-            ThidaHudConfig.X.get(),
-            ThidaHudConfig.Y.get(),
-            Math.max(1, flow.width()),
-            Math.max(1, flow.height()),
-            ThidaHudConfig.EFFECT_SCALE.get());
-    int y = ThidaBondHud.avoidOverlap(area.x(), area.y(), area.width(), area.height());
-    var recipient = ThidaBondHud.recipientBounds();
-    boolean touchesRecipient =
-        area.x() < recipient.x() + recipient.width()
-            && area.x() + area.width() > recipient.x()
-            && y < recipient.y() + recipient.height()
-            && y + area.height() > recipient.y();
-    if (touchesRecipient
-        || y != area.y()
-            && y + area.height() > Minecraft.getInstance().getWindow().getGuiScaledHeight() - 74) {
-      var window = Minecraft.getInstance().getWindow();
-      var bond = ThidaBondHud.bondBounds(Minecraft.getInstance().screen instanceof ThidaHudEditor);
-      double sideScale =
-          Math.min(
-              ThidaHudConfig.EFFECT_SCALE.get(),
-              Math.max(1, window.getGuiScaledWidth() - bond.x() - bond.width() - 12)
-                  / (double) Math.max(1, flow.width()));
-      return ThidaHudLayout.fit(
-          window.getGuiScaledWidth() - (int) Math.ceil(flow.width() * sideScale) - 4,
-          8,
-          Math.max(1, flow.width()),
-          Math.max(1, flow.height()),
-          sideScale);
-    }
-    return ThidaHudLayout.fit(
-        area.x(),
-        y,
-        Math.max(1, flow.width()),
-        Math.max(1, flow.height()),
-        ThidaHudConfig.EFFECT_SCALE.get());
-  }
-
-  static void draw(net.minecraft.client.gui.GuiGraphics g, boolean preview) {
-    Minecraft mc = Minecraft.getInstance();
-    CompoundTag data = ThidaHudState.snapshot();
-    if (!preview && !data.getString("player").equals(mc.player.getUUID().toString())) return;
+  private static List<Badge> badges(CompoundTag data) {
     List<Badge> badges = new ArrayList<>();
     if (data.getBoolean("thida")) {
       String[][] effects = {{"weak", "bleed", "vulnerable"}, {"shield", "cleanse", "heal_speed"}};
@@ -277,10 +135,11 @@ public final class ThidaHud {
           add(
               badges,
               effects[i][mode],
-              Integer.toString(mode + 1),
+              dolls[i],
+              mode,
               ThidaHudState.remaining(data.getCompound("activeEffects").getLong(key)),
               ThidaGui.remaining(data, "cd_effect_" + key),
-              data.getInt("effectDuration"),
+              mode == 1 ? 100 : data.getInt("effectDuration"),
               data.getInt("effectTotal"),
               false);
         }
@@ -288,7 +147,8 @@ public final class ThidaHud {
         add(
             badges,
             i == 0 ? "nilakan" : "narotra",
-            "",
+            dolls[i],
+            -1,
             0,
             ThidaGui.remaining(data, "cd_" + dolls[i]),
             0,
@@ -298,7 +158,8 @@ public final class ThidaHud {
       add(
           badges,
           "parasite",
-          "",
+          "parasite_doll",
+          -1,
           0,
           ThidaGui.remaining(data, "cd_parasite_doll"),
           0,
@@ -307,7 +168,8 @@ public final class ThidaHud {
       add(
           badges,
           "heart",
-          "",
+          null,
+          -1,
           0,
           ThidaGui.remaining(data, "cd_heart_doll"),
           0,
@@ -316,34 +178,52 @@ public final class ThidaHud {
       add(
           badges,
           "domain",
-          "",
+          null,
+          -1,
           ThidaHudState.remaining(data.getLong("domain")),
           ThidaGui.remaining(data, "cd_domain_talisman"),
           data.getInt("domainTotal"),
           data.getInt("domainCooldownTotal"),
           false);
       if (data.getInt("gaze") > 0)
-        add(badges, "narotra", "", data.getInt("gaze"), 0, data.getInt("gazeRequired"), 0, false);
+        add(
+            badges,
+            "narotra",
+            "narotra_doll",
+            -1,
+            data.getInt("gaze"),
+            0,
+            data.getInt("gazeRequired"),
+            0,
+            false);
     }
-    if (!data.getString("guardian").isEmpty()) add(badges, "heart", "", 0, 0, 0, 0, true);
+    if (!data.getString("guardian").isEmpty())
+      add(badges, "heart", null, -1, 0, 0, 0, 0, true);
     add(
         badges,
         "shield",
-        "!",
+        null,
+        -1,
         ThidaHudState.remaining(data.getLong("invulnerable")),
         0,
         100,
         0,
         false);
-    if (preview) {
-      // Local placement sample only: no real effect, cooldown or network state is changed.
-      badges.clear();
-      badges.addAll(sampleBadges());
-    }
+    return badges;
+  }
+
+  static ThidaHudLayout.Bounds visibleEffectBounds() {
+    var badges = badges(ThidaHudState.snapshot());
+    return badges.isEmpty() ? null : placement(badges).bounds();
+  }
+
+  private static void draw(net.minecraft.client.gui.GuiGraphics g, CompoundTag data) {
+    if (!data.getString("player").equals(Minecraft.getInstance().player.getStringUUID())) return;
+    var badges = badges(data);
     if (badges.isEmpty()) return;
-    var flow = flow(badges);
-    var area = bounds(badges);
-    int x = 0, y = 0;
+    var layout = placement(badges);
+    var flow = layout.flow();
+    var area = layout.bounds();
     g.pose().pushPose();
     g.pose().translate(area.x(), area.y(), 0);
     g.pose().scale(area.scale(), area.scale(), 1);
@@ -354,15 +234,13 @@ public final class ThidaHud {
       boolean active = badge.phase() == HudTimeline.Phase.ACTIVE;
       int color = active ? ThidaHudTheme.ACTIVE : ThidaHudTheme.RESTING;
       ThidaHudTheme.panel(g, bx, by, width, BADGE_HEIGHT, color);
-      int iconX = bx + (width - 16) / 2;
-      ThidaGui.icon(g, badge.icon(), iconX, by + 3, 1);
-      if (!active) g.fill(iconX, by + 3, iconX + 16, by + 19, ThidaHudTheme.ICON_VEIL);
+      drawPortrait(g, badge, bx, by, width, active);
       String timer = badge.sustained() ? "∞" : ThidaHudState.time(badge.ticks());
       ThidaGui.text(
           g,
           timer,
           bx + Math.max(2, (width - ThidaGui.width(timer)) / 2),
-          by + 22,
+          by + 29,
           width - 4,
           color);
       float progress =
@@ -371,9 +249,36 @@ public final class ThidaHud {
               : active
                   ? badge.ticks() / (float) Math.max(1, badge.total())
                   : ThidaGui.progress(badge.ticks(), badge.total());
-      ThidaHudTheme.bar(g, bx + 3, by + 31, width - 6, progress, color);
+      ThidaHudTheme.bar(g, bx + 4, by + 38, width - 8, progress, color);
     }
     g.pose().popPose();
+  }
+
+  private static void drawPortrait(
+      net.minecraft.client.gui.GuiGraphics g,
+      Badge badge,
+      int x,
+      int y,
+      int width,
+      boolean active) {
+    if (badge.doll() == null) {
+      ThidaGui.icon(g, badge.icon(), x + (width - 16) / 2, y + 7, 1);
+      return;
+    }
+    int state =
+        badge.spell() >= 0 && active
+            ? ThidaDollModels.FIRST_SPELL + badge.spell()
+            : active ? ThidaDollModels.PLAIN : ThidaDollModels.COOLDOWN;
+    int portraitWidth = badge.spell() >= 0 ? width - 12 : width;
+    ThidaDollModels.draw(g, badge.doll(), state, x + (portraitWidth - 27) / 2, y + 2, 27);
+    if (badge.spell() >= 0) {
+      var pose = g.pose();
+      pose.pushPose();
+      pose.translate(x + width - 17, y + 12, 200);
+      pose.scale(.75f, .75f, 1);
+      ThidaGui.icon(g, badge.icon(), 0, 0, 1);
+      pose.popPose();
+    }
   }
 
   private ThidaHud() {}

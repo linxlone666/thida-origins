@@ -51,6 +51,40 @@ class EffectLifecycleTest {
   void cleanup() {
     ThidaClientEffects.clear();
     ThidaClientEffects.installAdapter(null);
+    ThidaClientEffects.installSoundCue(event -> {});
+  }
+
+  @Test
+  void audioReceivesLiveEventsOnceAndIgnoresTrackingChanges() {
+    var cues = new ArrayList<ThidaEffectEvent>();
+    ThidaClientEffects.installSoundCue(cues::add);
+    var effect = message(UUID.randomUUID(), 1, ThidaEffectEvent.Phase.START);
+    var cast = message(UUID.randomUUID(), 2, ThidaEffectEvent.Phase.ONE_SHOT)
+        .delivery(2, ThidaEffectEvent.Phase.ONE_SHOT, 100, "SPELL_CAST", "");
+    ThidaClientEffects.accept(effect);
+    ThidaClientEffects.accept(cast);
+    ThidaClientEffects.accept(cast);
+    ThidaClientEffects.accept(
+        effect.delivery(3, ThidaEffectEvent.Phase.SYNC, 120, "SPELL_CAST", "RESTORED"));
+    ThidaClientEffects.accept(
+        effect.delivery(
+            4, ThidaEffectEvent.Phase.STOP, 120, "SPELL_EFFECT_ENDED", "AUDIENCE_CHANGED"));
+    ThidaClientEffects.reloadMappings(List.of());
+    ThidaClientEffects.tick();
+    assertEquals(List.of(effect, cast), cues);
+  }
+
+  @Test
+  void privateCastAndManaCuesReachOnlyTheirIntendedListener() {
+    var base = message(UUID.randomUUID(), 1, ThidaEffectEvent.Phase.START);
+    var cast = base.delivery(2, ThidaEffectEvent.Phase.ONE_SHOT, 100, "SPELL_CAST", "");
+    var mana = base.delivery(3, ThidaEffectEvent.Phase.ONE_SHOT, 100, "NAROTRA_MANA_RESTORED", "");
+    assertEquals("thida:spell.narotra_shield", ThidaSpellSounds.cue(cast, owner).toString());
+    assertNull(ThidaSpellSounds.cue(cast, target));
+    assertEquals("thida:skill.narotra_mana", ThidaSpellSounds.cue(mana, target).toString());
+    assertNull(ThidaSpellSounds.cue(mana, owner));
+    var restored = base.delivery(4, ThidaEffectEvent.Phase.SYNC, 102, "NAROTRA_LINKED", "RESTORED");
+    assertNull(ThidaSpellSounds.cue(restored, owner));
   }
 
   private ThidaEffectBinding binding(String id, boolean loop) {

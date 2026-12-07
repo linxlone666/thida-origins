@@ -42,7 +42,7 @@ Add `-Offline` after dependencies have been cached. The helper respects existing
 - `2`: parasite doll action.
 - `3`: heart bond action.
 - `4`: start Ruen Saneha or open its faction menu once active. An operator must unlock Skill 4.
-- `H`: separate HUD editor; drag panels and adjust their scale.
+- The HUD automatically fits the GUI. Cooldowns follow the bond panel, and recipient statuses stay above the hotbar.
 
 Keys can be changed in Minecraft Controls. Keep client and server mod versions compatible.
 

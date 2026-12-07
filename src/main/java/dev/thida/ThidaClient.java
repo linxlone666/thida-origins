@@ -27,10 +27,10 @@ public final class ThidaClient {
   public static final KeyMapping HEART = key("heart_bond", GLFW.GLFW_KEY_3);
   public static final KeyMapping ULTIMATE = key("ruen_saneha", GLFW.GLFW_KEY_4);
   private static RuenPick ruenPick;
-  public static final KeyMapping EDIT_HUD = key("edit_hud", GLFW.GLFW_KEY_H);
 
   static {
     ThidaClientEffects.installConfirmation(ThidaClient::confirmation);
+    ThidaClientEffects.installSoundCue(ThidaSpellSounds::play);
   }
 
   private static KeyMapping key(String id, int code) {
@@ -49,7 +49,6 @@ public final class ThidaClient {
       e.register(OPEN_MENU);
       e.register(SUMMON);
       e.register(HEART);
-      e.register(EDIT_HUD);
       e.register(ULTIMATE);
     }
 
@@ -134,10 +133,6 @@ public final class ThidaClient {
           openRuenWheel(mc, state);
         else request("ruen_start", "", 0);
       }
-    }
-    while (EDIT_HUD.consumeClick()) {
-      drainConflicts(EDIT_HUD);
-      mc.setScreen(new ThidaBondHud.PositionScreen(null));
     }
   }
 
@@ -313,7 +308,7 @@ public final class ThidaClient {
     for (String kind : held)
       rows.add(
           new Choice(
-              kind.startsWith("narotra") ? "narotra" : "nilakan",
+              kind,
               kind.startsWith("narotra")
                   ? ThidaMessages.text("ui.thida.client.choices.1")
                   : ThidaMessages.text("ui.thida.client.choices.2"),
@@ -322,7 +317,7 @@ public final class ThidaClient {
     if (held.isEmpty())
       rows.add(
           new Choice(
-              "narotra",
+              "narotra_doll",
               ThidaMessages.text("ui.thida.client.choices.3"),
               ThidaMessages.text("ui.thida.client.choices.4"),
               () -> {}));
@@ -516,8 +511,17 @@ public final class ThidaClient {
         boolean active = i == selected;
         int tileHeight = available ? 24 : 32, iconY = ry + (tileHeight - 20) / 2;
         ThidaHudTheme.menuTile(g, x + 6, ry, w - 12, tileHeight, active, false, !available);
-        g.fill(x + 10, iconY, x + 30, iconY + 20, 0xFFE5C390);
-        ThidaGui.icon(g, row.icon(), x + 12, iconY + 2, 1);
+        if (ThidaTooltips.passive(row.icon())) {
+          var player = minecraft.player;
+          var item = ThidaMod.ABILITIES.get(row.icon()).get();
+          if (player != null && player.getMainHandItem().is(item))
+            ThidaDollModels.draw(g, player.getMainHandItem(), x + 8, iconY - 2, 24);
+          else if (player != null && player.getOffhandItem().is(item))
+            ThidaDollModels.draw(g, player.getOffhandItem(), x + 8, iconY - 2, 24);
+          else ThidaDollModels.draw(g, row.icon(), ThidaDollModels.PLAIN, x + 8, iconY - 2, 24);
+        } else {
+          ThidaGui.icon(g, row.icon(), x + 12, iconY + 2, 1);
+        }
         ThidaGui.text(
             g,
             (active ? "› " : "  ") + row.title(),

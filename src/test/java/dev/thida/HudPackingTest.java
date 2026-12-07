@@ -7,6 +7,50 @@ import org.junit.jupiter.api.Test;
 
 class HudPackingTest {
   @Test
+  void dockFollowsCurrentBondWidthAndReflowsWithScreenWidth() {
+    var widths = List.of(40, 40, 40);
+    var full = HudPacking.flow(widths, 248, 0, 4, 36, 6);
+    var wideBond = new ThidaHudLayout.Bounds(8, 8, 130, 55, 1f);
+    var wide = ThidaHudLayout.dockEffects(240, 260, wideBond, widths, 6, 36, full, 1, List.of(wideBond));
+    assertEquals(144, wide.bounds().x());
+    assertEquals(40, wide.flow().cells().get(2).y());
+
+    var shortBond = new ThidaHudLayout.Bounds(8, 8, 88, 55, 1f);
+    var compact = ThidaHudLayout.dockEffects(240, 260, shortBond, widths, 6, 36, full, 1, List.of(shortBond));
+    assertEquals(102, compact.bounds().x());
+    assertEquals(0, compact.flow().cells().get(2).y());
+
+    var narrow = ThidaHudLayout.dockEffects(180, 260, wideBond, widths, 6, 36, full, 1, List.of(wideBond));
+    assertEquals(wideBond.bottom() + 6, narrow.bounds().y());
+    assertFalse(narrow.bounds().overlaps(wideBond));
+  }
+
+  @Test
+  void cooldownMovesRightOnlyWhenItOverlaps() {
+    var bond = new ThidaHudLayout.Bounds(8, 8, 130, 82, 1f);
+    var cards = new HudPacking.Flow(160, 40, List.of());
+    var beside = ThidaHudLayout.placeEffects(420, 240, 8, 20, cards, 1, List.of(bond));
+    assertEquals(bond.right() + 6, beside.x());
+    assertEquals(20, beside.y());
+    assertEquals(1f, beside.scale());
+    assertFalse(beside.overlaps(bond));
+
+    var clear = ThidaHudLayout.placeEffects(420, 240, 157, 20, cards, 1, List.of(bond));
+    assertEquals(157, clear.x());
+  }
+
+  @Test
+  void cooldownFallsBelowWhenRightLaneCannotFit() {
+    var bond = new ThidaHudLayout.Bounds(8, 8, 132, 55, 1f);
+    var cards = new HudPacking.Flow(116, 36, List.of());
+    var below = ThidaHudLayout.placeEffects(220, 240, 8, 8, cards, 1, List.of(bond));
+    assertEquals(8, below.x());
+    assertEquals(bond.bottom() + 6, below.y());
+    assertFalse(below.overlaps(bond));
+    assertTrue(below.right() <= 216);
+  }
+
+  @Test
   void gridKeepsColumnsAlignedAndShrinksWithContent() {
     var grid = HudPacking.grid(List.of(80, 110, 100, 75), 248, 5, 4, 23, 2);
     assertEquals(grid.cells().get(0).x(), grid.cells().get(2).x());
